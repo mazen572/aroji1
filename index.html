@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مازن &amp; أريج ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, #1d0910, #3a1120 50%, #1d0910);
+      color: #fff5f8;
+      min-height: 100vh;
+      padding: 24px 14px 60px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .bg-hearts span {
+      position: fixed;
+      bottom: -40px;
+      color: rgba(251, 113, 133, 0.2);
+      pointer-events: none;
+      animation: swayUp 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes swayUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      50% { transform: translateY(-50vh) translateX(15px); }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) translateX(-15px); opacity: 0; }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.18); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #2e0d19;
+      border: 1px solid rgba(255, 166, 193, 0.28);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .center { text-align: center; }
+
+    h1 {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      color: #f43f5e;
+      animation: beat 1.5s infinite;
+    }
+
+    .sub {
+      color: #dfb7c5;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: transform 0.15s;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    .music-btn {
+      background: #58182e;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.45);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 14px;
+    }
+
+    .music-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #ffb3c6;
+      min-height: 20px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .time-box {
+      background: #441425;
+      border: 1px solid rgba(255, 166, 193, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-num {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .time-lbl {
+      font-size: 13px;
+      color: #dfb7c5;
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background: #441425;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 14px;
+      color: #ffe4ec;
+    }
+
+    .letter p {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #fff5f8;
+    }
+
+    .letter p:last-child { margin-bottom: 0; }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffe4ec;
+    }
+
+    .row-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .row-btns button {
+      flex: 1 1 115px;
+      padding: 10px 8px;
+      font-size: 14px;
+      background: #441425;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+    }
+
+    .row-btns button.active {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #fda4af;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 85px;
+      background: #1b070e;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .send-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 13px;
+      font-size: 16px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #441425;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .pink-btn {
+      background: #e11d48;
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #1b070e;
+      border: 2px dashed rgba(255, 166, 193, 0.4);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .target {
+      position: absolute;
+      background: transparent;
+      font-size: 28px;
+      animation: pop 0.7s infinite alternate;
+    }
+
+    .note {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #fda4af;
+      min-height: 24px;
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mem-btn {
+      height: 64px;
+      background: #441425;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+      font-size: 22px;
+    }
+
+    .mem-btn.open { background: #9f1239; }
+    .mem-btn.done { background: #15803d; }
+
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .box-btn {
+      background: #441425;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+      padding: 15px 10px;
+      font-size: 15px;
+    }
+
+    .box-out {
+      background: #1b070e;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      min-height: 46px;
+    }
+
+    .q-text {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .q-opts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .q-btn {
+      text-align: right;
+      background: #441425;
+      color: #fff5f8;
+      border: 1px solid rgba(255, 166, 193, 0.25);
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+  <audio id="bgMusic" src="song.mp3" loop></audio>
+
+  <div class="wrap">
+    <div class="card center">
+      <h1>مازن &amp; أريج <span class="heart-beat">❤️</span></h1>
+      <p class="sub">مكان صغير معمول علشانك إنتِ وبس.</p>
+      <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 شغّلي أغنيتنا</button>
+      <div class="music-msg" id="musicMsg"></div>
+    </div>
+
+    <div class="card center">
+      <div style="font-weight:bold; font-size:16px;">كل ثانية بتعدي وإحنا سوا بتحلو أكتر ✨</div>
+      <div class="time-grid">
+        <div class="time-box">
+          <div class="time-num" id="cSec">26</div>
+          <div class="time-lbl">ثانية</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cMin">31</div>
+          <div class="time-lbl">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cHour">5</div>
+          <div class="time-lbl">ساعة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="cDay">18</div>
+          <div class="time-lbl">يوم</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card letter">
+      <div class="quote-box">«أنتِ عافيتي التي أتنفسُ بها، وأنتِ النورُ الذي يضيءُ ظلمةَ طريقي.. لو صارت الدنيا كلُّها ضدي، ففي عيناكِ أجدُ وطني وسلامي»</div>
+      <p>يا أريج، مفيش كلام يقدر يوصف قد إيه وجودك فرق في حياتي..</p>
+      <p>إنتِ أول واحدة في حياتي تخاف عليا بالشكل ده، وأول واحدة حبيتها أوي كده لدرجة إني لو خيروني بين حياتي وبينك أو حد جالي وقالي نقتلك بس أريج تعيش، هفديكي بحياتي من غير ما أفكر لحظة.</p>
+      <p>بحبك يا أغلى حاجة عندي في الدنيا، وربنا يقدرني وأكون دايماً قد وعدي ليكي وأمانك وسندك طول العمر.</p>
+    </div>
+
+    <div class="card">
+      <h2>طمنيني عليكي في ثانية</h2>
+      <div class="row-btns" id="stateBtns">
+        <button type="button" class="active" onclick="setState('صحيت', this)">صحيت</button>
+        <button type="button" onclick="setState('رايحة تنام', this)">رايحة تنام</button>
+        <button type="button" onclick="setState('خارجة برا', this)">خارجة برا</button>
+        <button type="button" onclick="setState('في حصة', this)">في حصة</button>
+        <button type="button" onclick="setState('وحشتني', this)">وحشتني</button>
+      </div>
+      <textarea id="msgInput" placeholder="اكتبي هنا اللي عايزاه أو مكان خروجك..."></textarea>
+      <button type="button" class="send-btn" onclick="sendWA()">إرسال على واتساب</button>
+    </div>
+
+    <div class="card">
+      <h2>ألعاب ليكي يا أريج</h2>
+      <div class="row-btns" id="tabBtns">
+        <button type="button" class="active" onclick="openTab('g1', this)">1. صيد القلوب</button>
